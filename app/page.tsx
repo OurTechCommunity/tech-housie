@@ -1,65 +1,67 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-transparent text-foreground relative overflow-hidden">
+      {/* Background Gradients removed (moved to layout) */}
+
+      <main className="flex flex-col items-center text-center z-10 px-4">
+        <div className="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/50 px-3 py-1 text-sm text-zinc-400 backdrop-blur-xl mb-6">
+          <Sparkles className="mr-2 h-4 w-4 text-yellow-500" />
+          <span className="text-sm">The Classic Game. Re-engineered.</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tight bg-gradient-to-br from-white via-white to-zinc-500 bg-clip-text text-transparent mb-6 pb-2">
+          Technical Housie
+        </h1>
+
+        <p className="max-w-xl text-lg text-zinc-400 mb-10 leading-relaxed">
+          Experience the thrill of Housie with a technical twist.
+          Host customizable games, challenge players with coding questions,
+          and verify winners instantly.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 w-full max-w-sm sm:max-w-none justify-center">
+            {/* Host Action */}
+            <Link href="/host/login">
+                <Button size="lg" className="w-full sm:w-auto text-base h-12 px-8 bg-white text-black hover:bg-zinc-200">
+                    Host a Game <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </Link>
+
+            {/* Player Action */}
+            {/* Since players usually join via link, we can just have a placeholder or a 'Join via Code' if we had that feature.
+                For now, we can link to a generic join or explain it.
+                Actually, let's just assume they might have a code or link.
+                But wait, I don't have a generic '/join' page.
+                Players join strictly via /play/[gameId]/join.
+                So maybe just "How to Play?" or nothing.
+
+                Actually, let's keep it focused on the Host for the landing,
+                or maybe a "Join with Code" that redirects if I implement it.
+
+                Let's stick to "Host Game" and maybe a secondary "Login" if needed.
+                Or... "I'm a Player"? -> "Scan your Host's QR Code"
+             */}
+             <div className="group relative">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg blur opacity-50 group-hover:opacity-100 transition duration-200"></div>
+                <Button size="lg" variant="outline" className="relative w-full sm:w-auto text-base h-12 px-8 border-zinc-800 bg-black text-white hover:bg-zinc-900">
+                    I'm a Player
+                 </Button>
+                 {/* Tooltip or something? Or just text below */}
+             </div>
         </div>
+
+        <p className="mt-6 text-sm text-zinc-500">
+            Players join by scanning the QR code shared by the host.
+        </p>
       </main>
+
+      <footer className="absolute bottom-8 text-sm text-zinc-600">
+        Built for tech events. Powered by Next.js & Shadcn.
+      </footer>
     </div>
   );
 }
