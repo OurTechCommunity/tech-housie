@@ -23,11 +23,14 @@ export async function createGame(formData: FormData) {
   }
 
   // Create Game
+  const code = Math.floor(100000 + Math.random() * 900000).toString();
+
   const [game] = await db.insert(games).values({
     name,
     rangeStart,
     rangeEnd,
     ticketNumberCount: ticketCount,
+    code,
     status: "waiting",
   }).returning();
 
@@ -195,7 +198,35 @@ export async function joinGame(gameId: string) {
         maxAge: 60 * 60 * 24, // 1 day
     });
 
-    redirect(`/play/${gameId}/ticket`);
+    // Return ticket info instead of redirecting
+    return {
+        success: true,
+        ticket: {
+            id: ticket.id,
+            displayId: ticket.displayId,
+            numbers: selectedNumbers.map(n => ({ number: n })),
+            gameId: gameId,
+        },
+        message: "Ticket generated successfully"
+    };
+}
+
+export async function getTicket(ticketId: string) {
+    const ticket = await db.query.tickets.findFirst({
+        where: eq(tickets.id, ticketId),
+        with: {
+            numbers: true
+        }
+    });
+
+    if (!ticket) return null;
+
+    return {
+        id: ticket.id,
+        displayId: ticket.displayId,
+        numbers: ticket.numbers.map(n => ({ number: n.number })),
+        gameId: ticket.gameId,
+    };
 }
 
 export async function getPlayerTicket(gameId: string) {
@@ -247,4 +278,16 @@ export async function getDrawnNumbersAction(gameId: string) {
 export async function deleteGame(gameId: string) {
     await db.delete(games).where(eq(games.id, gameId));
     revalidatePath("/host/dashboard");
+}
+
+export async function joinGameByCode(code: string) {
+    const game = await db.query.games.findFirst({
+        where: eq(games.code, code)
+    });
+
+    if (!game) {
+        return { error: "Invalid Game Code" };
+    }
+
+    return { gameId: game.id };
 }

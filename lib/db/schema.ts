@@ -4,6 +4,7 @@ import { relations } from "drizzle-orm";
 export const games = pgTable("games", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: text("name").notNull().default("Untitled Game"),
+  code: text("code").notNull().unique(),
   status: text("status", { enum: ["waiting", "active", "completed"] })
     .notNull()
     .default("waiting"),

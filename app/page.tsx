@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { JoinGameDialog } from "@/components/join-game-dialog";
 
 export default function Home() {
   return (
@@ -47,10 +48,12 @@ export default function Home() {
              */}
              <div className="group relative">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg blur opacity-50 group-hover:opacity-100 transition duration-200"></div>
-                <Button size="lg" variant="outline" className="relative w-full sm:w-auto text-base h-12 px-8 border-zinc-800 bg-black text-white hover:bg-zinc-900">
-                    I'm a Player
-                 </Button>
-                 {/* Tooltip or something? Or just text below */}
+
+                <JoinGameDialog>
+                    <Button size="lg" variant="outline" className="relative w-full sm:w-auto text-base h-12 px-8 border-zinc-800 bg-black text-white hover:bg-zinc-900">
+                      I'm a Player
+                    </Button>
+                </JoinGameDialog>
              </div>
         </div>
 

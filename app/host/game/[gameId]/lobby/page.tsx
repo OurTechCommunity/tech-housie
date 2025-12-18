@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowLeft, Users } from "lucide-react";
 import { redirect } from "next/navigation";
 import { StartGameButton } from "./start-game-button";
+import { RefreshButton } from "./refresh-button";
 
 type Params = Promise<{ gameId: string }>;
 
@@ -53,11 +54,20 @@ export default async function LobbyPage({ params }: { params: Params }) {
                 <div className="bg-white p-6 rounded-3xl shadow-2xl shadow-blue-500/20">
                     <QRCodeSVG value={joinUrl} size={300} />
                 </div>
-                <div className="mt-8 space-y-2">
-                    <p className="text-zinc-500 text-lg uppercase tracking-widest">Or visit</p>
-                    <p className="text-2xl md:text-4xl font-mono bg-zinc-900/50 px-6 py-3 rounded-lg border border-zinc-800">
-                        {joinUrl.replace(/^https?:\/\//, '')}
-                    </p>
+                <div className="mt-8 space-y-4">
+                    <div className="flex flex-col items-center">
+                        <p className="text-zinc-500 text-sm uppercase tracking-widest mb-1">Game Code</p>
+                        <p className="text-5xl font-mono font-bold text-white tracking-[0.2em]">
+                            {game.code}
+                        </p>
+                    </div>
+
+                    <div className="pt-4">
+                        <p className="text-zinc-500 text-sm uppercase tracking-widest mb-1">Or visit</p>
+                        <p className="text-xl font-mono bg-zinc-900/50 px-4 py-2 rounded-lg border border-zinc-800 inline-block text-zinc-300">
+                            {joinUrl.replace(/^https?:\/\//, '')}
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -65,6 +75,7 @@ export default async function LobbyPage({ params }: { params: Params }) {
                 <Users className="w-8 h-8 text-blue-500" />
                 <span className="text-3xl font-bold">{playerCount}</span>
                 <span className="text-xl text-zinc-400">Players Joined</span>
+                <RefreshButton />
             </div>
 
             <div className="flex justify-center">
@@ -80,8 +91,6 @@ export default async function LobbyPage({ params }: { params: Params }) {
             </Link>
         </div>
 
-        {/* Auto Refresh Meta Tag for simple live updates (every 5 seconds) */}
-        <meta httpEquiv="refresh" content="5" />
     </div>
   );
 }

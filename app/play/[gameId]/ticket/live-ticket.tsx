@@ -10,14 +10,23 @@ import confetti from "canvas-confetti";
 type Props = {
   gameId: string;
   ticket: {
+    id: string; // Added id
     displayId: string;
     numbers: { number: number }[];
   };
 };
 
 export function LiveTicket({ gameId, ticket }: Props) {
-  // We no longer track drawnNumbers or poll server
-  const [markedNumbers, setMarkedNumbers] = useState<Set<number>>(new Set());
+  // Initialize marked numbers from localStorage
+  const [markedNumbers, setMarkedNumbers] = useState<Set<number>>(() => {
+    if (typeof window === 'undefined') return new Set();
+    const saved = localStorage.getItem("th_marks");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return new Set(parsed[ticket.id] || []);
+    }
+    return new Set();
+  });
 
   // Sort numbers once
   const numbers = ticket.numbers.map(n => n.number).sort((a, b) => a - b);
@@ -41,6 +50,12 @@ export function LiveTicket({ gameId, ticket }: Props) {
           });
       }
       setMarkedNumbers(newMarked);
+
+      // Save to LocalStorage
+      const saved = localStorage.getItem("th_marks");
+      const parsed = saved ? JSON.parse(saved) : {};
+      parsed[ticket.id] = Array.from(newMarked);
+      localStorage.setItem("th_marks", JSON.stringify(parsed));
   };
 
   // Full House Confetti (Client-side trigger when all marked)
