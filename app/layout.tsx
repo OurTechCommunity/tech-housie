@@ -7,6 +7,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Tech Housie",
   description: "A technical twist on the classic Housie game.",
+  icons: {
+    icon: "/icon.png",
+  },
 };
 
 export default function RootLayout({
