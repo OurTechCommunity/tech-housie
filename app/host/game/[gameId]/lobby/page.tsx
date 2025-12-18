@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, Users } from "lucide-react";
 import { redirect } from "next/navigation";
+import { StartGameButton } from "./start-game-button";
 
 type Params = Promise<{ gameId: string }>;
 
@@ -60,11 +61,15 @@ export default async function LobbyPage({ params }: { params: Params }) {
                 </div>
             </div>
 
-            <div className="flex items-center justify-center gap-4 bg-zinc-900/80 backdrop-blur px-8 py-4 rounded-full border border-zinc-800 w-fit mx-auto">
+            <div className="flex items-center justify-center gap-4 bg-zinc-900/80 backdrop-blur px-8 py-4 rounded-full border border-zinc-800 w-fit mx-auto mb-8">
                 <Users className="w-8 h-8 text-blue-500" />
                 <span className="text-3xl font-bold">{playerCount}</span>
                 <span className="text-xl text-zinc-400">Players Joined</span>
             </div>
+
+            <div className="flex justify-center">
+                <StartGameButton gameId={game.id} />
+             </div>
         </div>
 
         <div className="absolute top-8 left-8">

@@ -10,7 +10,7 @@ export default async function HostDashboardPage() {
   const games = await getGames();
 
   return (
-    <div className="min-h-screen bg-background p-8">
+    <div className="min-h-screen p-8">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Host Dashboard</h1>
         <div className="flex gap-4">

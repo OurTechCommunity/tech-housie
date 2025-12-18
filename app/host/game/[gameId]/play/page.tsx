@@ -41,7 +41,7 @@ export default async function PlayPage({ params }: { params: Params }) {
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <GamePlay
         game={game as any}
         questions={allQuestions as any}

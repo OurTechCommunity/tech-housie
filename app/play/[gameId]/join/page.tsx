@@ -18,7 +18,7 @@ export default function JoinGamePage() {
   }, null);
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background p-4">
+    <div className="flex items-center justify-center min-h-screen p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Join Tech Housie</CardTitle>
