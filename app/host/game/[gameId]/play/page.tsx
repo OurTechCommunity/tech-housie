@@ -35,18 +35,12 @@ export default async function PlayPage({ params }: { params: Params }) {
       orderBy: [asc(drawnNumbers.drawnAt)]
   });
 
-  // Fetch Player Count
-  const playerList = await db.query.players.findMany({
-      where: eq(players.gameId, gameId)
-  });
-
   return (
     <div className="min-h-screen">
       <GamePlay
         game={game as any}
         questions={allQuestions as any}
         drawnNumbers={drawn.map(d => d.number)}
-        playerCount={playerList.length}
       />
     </div>
   );
